@@ -1,59 +1,77 @@
 # Eramarindo Human Excellence Academy — THEAMS
 
-**Trinity Human Excellence Academy Management System**
+**Trinity Human Excellence Academy Management System**  
+**BUILD THE SYSTEM. STRENGTHEN THE NATION.**
 
-A responsive, GitHub-hosted front-end foundation for the Eramarindo Human Excellence Academy.
+## GitHub-only delivery mandate
+
+GitHub is the sole development and publication platform:
+- Repository — source of truth and version history.
+- Issues, Milestones and Projects — work tracking.
+- Pull Requests — change review.
+- Actions — validation and deployment automation.
+- Pages — static website hosting.
+- Markdown and JSON — controlled documentation and public curriculum content.
+
+No Fish, Supabase, Neon, Firebase, Vercel, external database or third-party application backend is included.
 
 ## Current release
 
-- Version: 0.1.0
-- Status: Development prototype
+- Version: 0.2.0
+- Status: Static application prototype
 - Default branch: `main`
-- Initial entry point: `index.html`
+- Entry point: `index.html`
 
-## Included in this repository
+## Included
 
-- Responsive executive overview dashboard
-- Navigation for participants, curriculum, faculty, assessment, governance and quality assurance
-- Day / night theme toggle
-- 13 language selector foundations, including Arabic and Hebrew right-to-left layout direction
-- Proposed 10-module curriculum totaling 140 learning hours
-- Explicit prototype labels and non-operational demo metrics
+- Responsive executive overview dashboard.
+- Participant, curriculum, faculty, assessment and governance navigation.
+- Day / night theme.
+- 13-language selector foundation, including Arabic and Hebrew RTL direction.
+- Proposed 10-module curriculum totaling 140 learning hours.
+- Version-controlled curriculum catalogue: `content/curriculum.json`.
+- GitHub-native technical and operating documentation.
+- GitHub Actions validation and Pages deployment workflow.
 
-## Important limitations
+## Critical data boundary
 
-This release is a static front-end prototype. It does **not** yet include:
-- Production authentication or role-based access enforcement
-- Database, API, participant registration or real records
-- LMS runtime or SCORM package processing
-- Live assessment, grading or certificate issuance
-- Financial transactions or integrations with Trinity HRIS
-- Independent security, privacy or accessibility verification
+GitHub Pages is static hosting, not a secure application server or database. Treat public repository content and the published website as public.
 
-Do not enter real participant, employee, health, counselling or other personal data into this prototype.
+Never commit participant or employee personal data, attendance, grades, health or counselling records, confidential finance data, passwords, tokens or private keys. GitHub Issues and Projects are for non-sensitive work items only.
 
-## Run locally
+GitHub repository permissions govern contributors. They do not authenticate academy participants to the website. A static front end cannot enforce server-side RBAC or provide private participant accounts.
 
-Open `index.html` in a modern browser. No package installation is required for this prototype.
+## Validate locally
+
+Run:
+
+```bash
+python3 scripts/validate.py
+```
+
+Open `index.html` in a modern browser for the static prototype.
 
 ## GitHub Pages
 
-The repository is structured for GitHub Pages static hosting. Enable Pages in repository Settings → Pages and select GitHub Actions after the workflow is added and reviewed. Deployment is not considered live until the Pages environment and published URL are verified.
+The workflow at `.github/workflows/pages.yml` validates the repository and deploys the static site. If Pages has not been configured, open repository Settings → Pages and select GitHub Actions. Publication is not confirmed until a successful Actions run and the Pages URL are verified.
 
-## Planned delivery sequence
+## Documentation
 
-1. Repository and governance baseline
-2. Identity, authentication and RBAC
-3. Academy governance and document control
-4. Participant and faculty management
-5. Curriculum, classes and attendance
-6. LMS / SCORM integration
-7. Assessment and internal certification registry
-8. Quality assurance, audit and reporting
-9. Security, privacy and recovery testing
-10. Controlled pilot and acceptance
+- `docs/architecture-baseline.md` — GitHub-native technical architecture.
+- `docs/github-native-operating-model.md` — GitHub-only operating boundaries.
+- `content/curriculum.json` — version-controlled academic catalogue.
+- `scripts/validate.py` — repository content validation.
 
-## Brand
+## Planned sequence
 
-Eramarindo Corporation  
-**BUILD THE SYSTEM. STRENGTHEN THE NATION.**
+1. GitHub repository governance and automated validation.
+2. Static academy portal and approved public learning content.
+3. Curriculum and learning resource publication.
+4. GitHub Issues / Projects operating workflow.
+5. Pages publication and release verification.
+6. Security, privacy and accessibility review.
+7. Private participant functions remain out of scope unless an approved secure GitHub-native server capability becomes available.
+
+## Status
+
+This is an academy information and learning-content portal prototype. It is not a production HRIS, private LMS, participant database, counselling platform or certificate issuance system.
