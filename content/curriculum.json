@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "system": "THEAMS",
+  "status": "draft",
+  "note": "Academic planning content only. Not participant or operational records.",
+  "total_learning_hours": 140,
+  "schools": [
+    {
+      "code": "HCA-SCH-01",
+      "name": "Human Psychology & Resilience"
+    },
+    {
+      "code": "HCA-SCH-02",
+      "name": "Emotional Intelligence"
+    },
+    {
+      "code": "HCA-SCH-03",
+      "name": "Critical Thinking & Intelligence"
+    },
+    {
+      "code": "HCA-SCH-04",
+      "name": "Leadership & Governance"
+    },
+    {
+      "code": "HCA-SCH-05",
+      "name": "Values & Meaningful Life"
+    },
+    {
+      "code": "HCA-SCH-06",
+      "name": "Professional Excellence"
+    }
+  ],
+  "modules": [
+    {
+      "code": "HCA-01",
+      "title": "Understanding Human Psychology",
+      "hours": 12,
+      "status": "draft"
+    },
+    {
+      "code": "HCA-02",
+      "title": "Stress Awareness & Resilience",
+      "hours": 16,
+      "status": "draft"
+    },
+    {
+      "code": "HCA-03",
+      "title": "Emotional Intelligence",
+      "hours": 16,
+      "status": "draft"
+    },
+    {
+      "code": "HCA-04",
+      "title": "Critical & Rational Thinking",
+      "hours": 16,
+      "status": "draft"
+    },
+    {
+      "code": "HCA-05",
+      "title": "Communication & Conflict Resolution",
+      "hours": 12,
+      "status": "draft"
+    },
+    {
+      "code": "HCA-06",
+      "title": "Accountability & Integrity",
+      "hours": 12,
+      "status": "draft"
+    },
+    {
+      "code": "HCA-07",
+      "title": "Leadership & Decision-Making",
+      "hours": 20,
+      "status": "draft"
+    },
+    {
+      "code": "HCA-08",
+      "title": "Professional Excellence",
+      "hours": 16,
+      "status": "draft"
+    },
+    {
+      "code": "HCA-09",
+      "title": "Values & Meaningful Work",
+      "hours": 8,
+      "status": "draft"
+    },
+    {
+      "code": "HCA-10",
+      "title": "Applied Leadership Project",
+      "hours": 12,
+      "status": "draft"
+    }
+  ]
+}
