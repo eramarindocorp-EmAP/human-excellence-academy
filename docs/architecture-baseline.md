@@ -1,93 +1,105 @@
-# THEAMS — Technical Architecture Baseline
+# THEAMS — GitHub-Native Technical Architecture
 
 **Document:** EMAP-HCA-IT-002  
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Draft for technical approval  
 **System:** Trinity Human Excellence Academy Management System
 
 ## 1. Purpose
 
-Define the technical baseline for a governed academy platform supporting curriculum, participants, faculty, learning delivery, assessment, internal certification, quality assurance and executive reporting.
+Define the technical baseline for a GitHub-only academy information and learning-content portal. GitHub is the sole platform for source control, documentation, work tracking, automated validation and static publication.
 
-## 2. Architecture principles
+## 2. GitHub-native components
 
-- Security and privacy by design.
-- Role-based access control and least privilege.
-- Separation of academic, HR, finance, audit and sensitive wellbeing data.
-- Traceable approvals and immutable audit events where appropriate.
-- Versioned curriculum and controlled documents.
-- Mobile-first, responsive interface.
-- 13-language target, including RTL support for Arabic and Hebrew.
-- SCORM 1.2 and SCORM 2004 compatibility target.
-- No production personal data in development environments.
+| Layer | GitHub capability |
+|---|---|
+| Source of truth | Git repository |
+| Version control | Git commits, branches and tags |
+| Change governance | Pull requests and review rules |
+| Work management | Issues, Milestones and Projects |
+| Structured public content | JSON files in repository |
+| Documentation | Markdown files |
+| Continuous validation | GitHub Actions |
+| Static hosting | GitHub Pages |
 
-## 3. Proposed logical layers
+No Fish, Supabase, Neon, Firebase, Vercel, external database or third-party backend is part of this baseline.
 
-1. Presentation: participant portal, faculty portal, administrator workspace, executive dashboard.
-2. Identity: SSO, MFA, session management, RBAC and permission policy.
-3. Application services: academy governance, enrollment, curriculum, class scheduling, attendance, assessment, certification, QA and reporting.
-4. Learning services: LMS, SCORM player, learning content and progress records.
-5. Data services: relational database, private object storage, audit log and analytics.
-6. Integration: Trinity Workspace Cloud System, HRIS and approved identity providers.
+## 3. Application model
 
-## 4. Core domains
+The application is a static HTML/CSS/JavaScript website. It can publish approved academy information, policies, public learning resources, curriculum outlines and illustrative dashboards. Public content is version-controlled in the repository and deployed through GitHub Pages.
 
-- Academy, School, Curriculum, Module, Lesson
-- Participant, Enrollment, Cohort, Class, Attendance
-- Faculty, Qualification, Teaching Assignment, Mentor Assignment
-- Assessment, Question, Rubric, Submission, Result
-- Certificate, Certificate Verification
-- Policy, Controlled Document, Approval, Audit Event
-- QA Finding, Risk, Corrective Action
-- Budget and Procurement
-- Wellbeing Case — segregated restricted domain
+## 4. Functional domains
 
-## 5. Security and privacy controls
+- Academy profile and governance information
+- Schools, curriculum, modules and lesson outlines
+- Public learning resources
+- Faculty and mentor framework information (public, non-personal content only)
+- Assessment policy and rubrics (not live learner scores)
+- Internal certification policy and public verification instructions (not private credential records)
+- Quality assurance framework and public policy documents
+- Non-sensitive work tracking through GitHub Issues / Projects
 
-- Enforce authorization on the server/API; hiding UI elements is not access control.
-- MFA for privileged roles.
-- Encrypt data in transit and at rest.
-- Keep secrets outside source control.
-- Apply data minimization, purpose limitation and retention schedules.
-- Record access to sensitive records.
-- Restrict wellbeing case access to specifically authorized qualified professionals.
-- Do not expose counselling or health details in general HR or executive analytics.
-- Provide backup, restoration and incident response procedures.
-- Conduct security testing before any live deployment.
+## 5. GitHub-only boundaries
 
-## 6. Governance and segregation of duties
+GitHub Pages does not provide a private application backend, relational database, participant identity service or server-enforced role-based access control. GitHub repository permissions govern contributors, not academy learners using the public website.
 
-- Board of Directors: strategic accountability and reserved approvals.
-- Academy Governing Council: academic oversight.
-- Academy Executive Director: operational accountability.
-- Academic Lead: curriculum and academic standards.
-- Quality Assurance / Internal Audit: independent verification.
-- IT: platform operations and technical security.
-- Finance: authorized budget and procurement controls.
+A static website cannot safely operate private participant accounts, attendance, grades, personal certificates, counselling cases or confidential HR records. Do not simulate security by hiding front-end controls.
 
-No person should approve their own assessment, procurement or audit finding closure where independent review is required.
+A future secure private participant system would require a suitable server-side data and identity capability. If the constraint remains strictly GitHub-only, these functions remain out of scope.
 
-## 7. Proposed implementation stages
+## 6. Data classification
 
-### Stage 1 — Foundation
-Repository baseline, UI, identity architecture, RBAC model, data dictionary and document control.
+### Public — permitted in repository and Pages
+Approved academy overview, published curriculum, public learning resources, approved policies, non-sensitive diagrams and illustrative demo data.
 
-### Stage 2 — Core operations
-Participant, faculty, curriculum, cohort, class and attendance modules.
+### Internal — do not publish
+Unapproved Board papers, internal deliberations, procurement records, restricted budgets, security details and draft personal information.
 
-### Stage 3 — Learning and assessment
-LMS, SCORM player, question bank, rubrics, remedial workflow and results.
+### Restricted — prohibited in this public static implementation
+Participant identity data, contact details, attendance, grades, employee records, payroll, health information, counselling notes, psychological assessments, credentials, secrets and private keys.
 
-### Stage 4 — Certification and assurance
-Internal certificate registry, QA findings, risk register, audit trails and reporting.
+Treat the published website and any public repository content as accessible to the public. A private repository does not make GitHub Pages a private authenticated application.
 
-### Stage 5 — Pilot readiness
-Privacy impact review, threat model, penetration testing, backup/restore test, user acceptance testing and formal approval.
+## 7. Security controls
 
-## 8. Acceptance gates
+- Minimal GitHub Actions permissions.
+- Review workflow changes and pin third-party actions to immutable commit SHAs before production hardening.
+- Require code review and protect the production branch where available.
+- Never commit secrets or credentials.
+- Publish only reviewed public content.
+- Use Git history and repository export procedures for source recovery.
+- Keep GitHub Issues and Projects free of personal or sensitive information.
+- Review dependencies and workflow supply-chain risk.
 
-A module is not production-ready until requirements, role permissions, validation, audit logging, error handling, security tests, backup/recovery impact and user acceptance evidence are documented.
+## 8. Release workflow
 
-## 9. Current repository status
+1. Create a focused branch or approved change.
+2. Commit source and documentation.
+3. Open a pull request for material changes.
+4. GitHub Actions validates the HTML entry point and curriculum catalogue.
+5. Merge only after required review and checks.
+6. GitHub Actions deploys the static artifact to GitHub Pages.
+7. Verify the published URL and retain Actions run evidence.
 
-The initial repository release is a static front-end prototype. No production backend, database, authentication, SCORM engine, live participant records or certificate service has been implemented or verified.
+## 9. Acceptance gates
+
+The static portal is ready for public release only after content review, automated validation, mobile testing, language/RTL review, accessibility review, security review and successful Pages deployment.
+
+## 10. Current status
+
+Implemented in the repository:
+- Responsive dashboard prototype.
+- GitHub-only operating model.
+- Version-controlled curriculum JSON.
+- Python validation script.
+- GitHub Actions validation and Pages deployment workflow.
+
+Not implemented:
+- Participant authentication or private accounts.
+- Private database or API.
+- Live enrollment, attendance, learner grades or personal certificates.
+- SCORM runtime or secure LMS tracking.
+- HRIS, payroll or wellbeing case management.
+- Independent security/privacy assessment.
+
+The current deliverable must be described as a GitHub-hosted academy information and learning-content portal, not a production HRIS or private LMS.
