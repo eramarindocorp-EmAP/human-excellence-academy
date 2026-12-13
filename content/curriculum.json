@@ -41,7 +41,20 @@
       "code": "HCA-02",
       "title": "Stress Awareness & Resilience",
       "hours": 16,
-      "status": "draft"
+      "status": "draft",
+      "learning_outcomes": [
+        "Membedakan stres harian, stres kronis, gejala kecemasan atau depresi, dan diagnosis klinis.",
+        "Mengidentifikasi faktor stres pada tingkat individu, keluarga, tempat kerja, komunitas, dan sistem layanan.",
+        "Membaca data lintas negara secara kritis tanpa membuat generalisasi tentang karakter atau ketahanan suatu bangsa.",
+        "Mempraktikkan strategi regulasi emosi, pemecahan masalah, komunikasi batas sehat, dan pencarian bantuan.",
+        "Menyusun rekomendasi perbaikan lingkungan kerja yang mencegah stres yang dapat dihindari."
+      ],
+      "core_principles": [
+        "Resiliensi bukan penekanan emosi atau toleransi terhadap kekerasan, pelecehan, maupun kondisi kerja yang tidak aman.",
+        "Organisasi bertanggung jawab memperbaiki faktor struktural dan lingkungan kerja; kesehatan mental tidak boleh menjadi dasar penghukuman atau diskriminasi.",
+        "Materi pembelajaran bukan alat diagnosis dan tidak menggantikan layanan profesional."
+      ],
+      "content_reference": "docs/analysis-stress-indonesia-western-comparison.md"
     },
     {
       "code": "HCA-03",
